@@ -12,6 +12,7 @@ OneBox CLI เป็น command-line tool ที่ออกแบบมาเ�
 - [การล็อกอิน](#การล็อกอิน)
 - [การเลือก Account](#การเลือก-account)
 - [อัปโหลดไฟล์](#อัปโหลดไฟล์)
+    - [การกำหนดปลายทางเป็นโฟลเดอร์ย่อยหลายชั้น](#การกำหนดปลายทางเป็นโฟลเดอร์ย่อยหลายชั้น)
     - [อัปโหลดไฟล์โดยใช้ชื่อไฟล์ต้นฉบับ](#อัปโหลดไฟล์โดยใช้ชื่อไฟล์ต้นฉบับ)
     - [อัปโหลดไฟล์โดยเปลี่ยนชื่อไฟล์ปลายทาง](#อัปโหลดไฟล์โดยเปลี่ยนชื่อไฟล์ปลายทาง)
     - [อัปโหลดไฟล์โดยเปลี่ยนชื่อไฟล์ปลายทางโดยใช้รูปแบบ {datetime}](#อัปโหลดไฟล์โดยเปลี่ยนชื่อไฟล์ปลายทางโดยใช้รูปแบบ-datetime)
@@ -19,6 +20,7 @@ OneBox CLI เป็น command-line tool ที่ออกแบบมาเ�
     - [ให้ระบบค้นหา File ที่ถูกสร้างล่าสุดใน Folder](#ให้ระบบค้นหา-File-ที่ถูกสร้างล่าสุดใน-Folder)
     - [การกำหนด Path ที่ใช้เก็บ Chunk ไฟล์ระหว่าง Upload](#การกำหนด-Path-ที่ใช้เก็บ-Chunk-ไฟล์ระหว่าง-Upload)
 - [อัปโหลดโฟลเดอร์](#อัปโหลดโฟลเดอร์)
+  - [อัปโหลดโฟลเดอร์ไปยังโฟลเดอร์ย่อยหลายชั้น](#อัปโหลดโฟลเดอร์ไปยังโฟลเดอร์ย่อยหลายชั้น)
   - [ระบุนามสกุลไฟล์ ที่ต้องการให้ระบบค้นหา](#ระบุนามสกุลไฟล์-ที่ต้องการให้ระบบค้นหา)
   - [ระบุวันที่ต้องการให้ระบบค้นหาไฟล์](#ระบุวันที่ต้องการให้ระบบค้นหาไฟล์)
   - [การกำหนด Path ที่ใช้เก็บ Chunk ไฟล์ระหว่าง Upload แบบทั้ง Folder](#การกำหนด-Path-ที่ใช้เก็บ-Chunk-ไฟล์ระหว่าง-Upload-แบบทั้ง-Folder)
@@ -47,6 +49,12 @@ sudo wget https://github.com/onecentric-dev/onebox-cli/releases/download/vHosBox
 ```
 <br>
 
+สำหรับผู้ใช้งานเว็บไซต์ [shareflie.oneboxdc.com](https://shareflie.oneboxdc.com/) (Sharefile)
+```bash
+sudo wget https://github.com/onecentric-dev/onebox-cli/releases/download/vSharefile1.2.5/onebox -O /usr/local/bin/onebox
+```
+<br>
+
 ### 2. ให้สิทธิ์ในการรันไฟล์ OneBox
 ```bash
 sudo chmod +x /usr/local/bin/onebox
@@ -65,6 +73,12 @@ sudo chmod +x /usr/local/bin/onebox
 สำหรับผู้ใช้งานเว็บไซต์ [hosbox.id.th](https://hosbox.id.th/) (โรงพยาบาล)
 
 [คลิกเพื่อ download onebox.exe สำหรับโรงพยาบาล](https://github.com/onecentric-dev/onebox-cli/releases/download/vHosBox1.2.4/onebox.exe)
+
+<br>
+
+สำหรับผู้ใช้งานเว็บไซต์ [shareflie.oneboxdc.com](https://shareflie.oneboxdc.com/) (Sharefile)
+
+[คลิกเพื่อ download onebox.exe สำหรับ Sharefile](https://github.com/onecentric-dev/onebox-cli/releases/download/vSharefile1.2.5/onebox.exe)
 
 ### 2. เปิดโฟลเดอร์ที่เก็บไฟล์ onebox.exe
 
@@ -97,7 +111,7 @@ onebox login
 onebox login-token
 ```
 
-สามารถหา OneBox Token ได้จากหน้าเว็บ [https://box.one.th](https://box.one.th) หรือ [https://hosbox.id.th](https://hosbox.id.th)
+สามารถหา OneBox Token ได้จากหน้าเว็บ [https://box.one.th](https://box.one.th), [https://hosbox.id.th](https://hosbox.id.th) หรือ [https://shareflie.oneboxdc.com](https://shareflie.oneboxdc.com)
 
 โดยมีขั้นตอนดังนี้
 
@@ -138,6 +152,15 @@ onebox select-account
 ### การใช้งานพารามิเตอร์
 - `-s` หรือ `--source` คือ path ไฟล์ในเครื่องที่ต้องการอัปโหลด
 - `-d` หรือ `--destination` คือ path ที่ต้องการเก็บไฟล์ใน OneBox
+
+### การกำหนดปลายทางเป็นโฟลเดอร์ย่อยหลายชั้น
+
+ระบุชื่อโฟลเดอร์แต่ละชั้นใน `-d` โดยคั่นด้วย `/` (ใช้ `/` ได้ทั้ง Windows, Linux และ Mac OS)
+
+อัปโหลดไฟล์เข้าโฟลเดอร์ `Backup` > `Server01` > `Daily`
+```bash
+onebox push -s /path/to/source/file.txt -d "Backup/Server01/Daily"
+```
 
 ### อัปโหลดไฟล์โดยใช้ชื่อไฟล์ต้นฉบับ
 ```bash
@@ -220,6 +243,15 @@ onebox push-dir -s /path/to/source -d /path/to/destination
 ตัวอย่างการใช้งาน
 
 <img src="images/upload/upload-folder.png" alt="upload-folder" width="500">
+
+### อัปโหลดโฟลเดอร์ไปยังโฟลเดอร์ย่อยหลายชั้น
+
+ระบุชื่อโฟลเดอร์แต่ละชั้นใน `-d` โดยคั่นด้วย `/` (ใช้ `/` ได้ทั้ง Windows, Linux และ Mac OS)
+
+อัปโหลดทั้งโฟลเดอร์เข้า `Backup` > `Server01` > `Daily` โดยโฟลเดอร์ย่อยภายใน source จะถูกสร้างตามโครงสร้างเดิมใต้ปลายทาง
+```bash
+onebox push-dir -s /path/to/source -d "Backup/Server01/Daily"
+```
 
 ### สามารถกำหนดชื่อ folder ที่ฝั่ง onebox ในรูปแบบ `{datetime}`, `{date}` หรือ `{time}` เหมือนกับการอัปโหลดไฟล์
 
